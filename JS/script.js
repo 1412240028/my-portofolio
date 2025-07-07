@@ -4,9 +4,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const sidebarNav = document.querySelector('.sidebar-nav');
     const mainContent = document.getElementById('main-content');
     const navLinks = document.querySelectorAll('.sidebar-nav ul li a');
-    const projectGrid = document.getElementById('projectGrid'); // Ambil elemen wadah project
-    const contactForm = document.getElementById('contactForm'); // Ambil elemen formulir kontak
-    const sidebarOverlay = document.querySelector('.sidebar-overlay'); // Elemen overlay
+    const projectGrid = document.getElementById('projectGrid');
+    const blogGrid = document.getElementById('blogGrid');
+    const contactForm = document.getElementById('contactForm');
+    const sidebarOverlay = document.querySelector('.sidebar-overlay');
 
     // --- Elemen Filter & Search BARU ---
     const searchInput = document.getElementById('searchInput');
@@ -253,6 +254,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+    // --- END DOM MANIPULATION & EVENT DELEGATION UNTUK PROJECTS ---
 
     // --- START FORM HANDLING & VALIDATION ---
 
