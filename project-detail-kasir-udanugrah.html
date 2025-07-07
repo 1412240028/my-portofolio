@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Project - Kasir UD. Anugrah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="sidebar-nav">
+        <div class="sidebar-header">
+            <div class="logo">
+                <h1>Dhoni Prasetya</h1>
+            </div>
+            </div>
+        <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About Me</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#blog">Blog</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2025 Dhoni Prasetya</p>
+        </div>
+    </nav>
+    <div id="main-content">
+        <header class="top-header-mobile">
+            <div class="container">
+                <div class="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="logo">
+                    <h1>Dhoni Prasetya</h1>
+                </div>
+            </div>
+        </header>
+        <main class="project-detail-page">
+            <div class="container">
+                <article>
+                    <h1 class="project-title">Kasir UD. Anugrah</h1>
+                    <div class="project-meta">
+                        <span class="tech-stack">Tech Stack: HTML, CSS, JavaScript</span>
+                        <a href="https://github.com/1412240028/your-kasir-repo" target="_blank" class="github-link">Link GitHub Project Ini</a>
+                        <a href="https://kasir-udanugrah.netlify.app/" target="_blank" class="live-demo-link">Live Demo Project Ini</a>
+                    </div>
+
+                    <div class="project-media">
+                        <img src="Image/Kasir.jpg" alt="Gambar Demo Kasir UD. Anugrah">
+                    </div>
+
+                    <div class="project-description">
+                        <h2>Ringkasan Project</h2>
+                        <p>Website Sistem Kasir ini merupakan aplikasi web yang saya kembangkan untuk mendukung proses transaksi penjualan di toko UD. Anugrah. Sistem ini dibangun menggunakan kombinasi HTML5, CSS3, dan JavaScript, dengan fokus pada tampilan yang sederhana, fungsional, dan mudah digunakan oleh operator kasir yang tidak memiliki latar belakang teknis. Website ini dirancang sebagai solusi kasir digital yang dapat diakses melalui browser tanpa perlu instalasi, menjadikannya ringan dan fleksibel untuk digunakan di berbagai perangkat.</p>
+
+                        <h2>Fitur Utama</h2>
+                        <ul>
+                            <li>Menambahkan item ke daftar belanja dengan input manual (nama produk dan harga).</li>
+                            <li>Perhitungan otomatis total belanja berdasarkan daftar item yang dimasukkan.</li>
+                            <li>Fitur reset belanja dan hapus item individu secara langsung.</li>
+                            <li>Desain antarmuka yang bersih dan mudah dipahami oleh pengguna non-teknis.</li>
+                            <li>Responsif dan dapat digunakan di perangkat desktop maupun mobile.</li>
+                            <li>Simulasi cetak struk untuk merekap hasil transaksi.</li>
+                        </ul>
+
+                        <h2>Proses Pengembangan</h2>
+                        <p>Pengembangan dimulai dari identifikasi kebutuhan pengguna, yaitu toko dengan transaksi sederhana yang butuh sistem cepat tanpa kompleksitas. Saya menyusun struktur HTML5 untuk layout dasar, lalu mempercantik tampilan menggunakan CSS3 dengan elemen visual minimalis agar tidak membingungkan pengguna.</p>
+                        <pre><code>
+// Contoh fungsi untuk menambah item ke daftar belanja
+function tambahItem() {
+    const namaProduk = document.getElementById('nama-produk').value;
+    const harga = parseFloat(document.getElementById('harga-produk').value);
+
+    if (namaProduk && !isNaN(harga) && harga > 0) {
+        // Logika untuk menambahkan item ke array dan memperbarui DOM
+        console.log(`Menambahkan: ${namaProduk} - Rp${harga}`);
+        // ... kode DOM manipulation untuk menampilkan item di daftar
+    } else {
+        alert('Mohon masukkan nama produk dan harga yang valid!');
+    }
+}
+
+// Contoh fungsi untuk menghitung total
+function hitungTotal() {
+    let total = 0;
+    // Asumsi ada array `daftarBelanja`
+    // daftarBelanja.forEach(item => {
+    //     total += item.harga;
+    // });
+    console.log(`Total belanja: Rp${total}`);
+    // ... kode DOM manipulation untuk menampilkan total
+}
+
+// Contoh sederhana CSS Media Query
+@media (max-width: 768px) {
+    .kasir-layout {
+        flex-direction: column;
+    }
+    .input-area, .summary-area {
+        width: 100%;
+    }
+}
+                        </code></pre>
+
+                        <h2>Pembelajaran dan Kesimpulan</h2>
+                        <p>Dari proyek ini, saya memperkuat pemahaman dalam pengembangan web berbasis kebutuhan nyata (real use case). Saya belajar membangun alur transaksi kasir secara logis, menyusun struktur data menggunakan array, dan menghubungkan data tersebut dengan tampilan melalui manipulasi DOM. Selain aspek teknis, saya juga belajar pentingnya UX sederhana untuk pengguna non-teknis, serta pengujian langsung di lingkungan lapangan agar website berjalan stabil. Proyek ini membuktikan bahwa dengan teknologi dasar pun, solusi praktis dan efisien bisa tercipta.</p>
+                    </div>
+
+                    <section class="related-projects">
+                        <h2>Project Terkait</h2>
+                        <div class="project-grid">
+                            <div class="project-card">
+                                <img src="Image/Website-Portofolio.jpg" alt="Thumbnail Website Portofolio Dhoni Prasetya">
+                                <h3>Website Portofolio Dhoni Prasetya</h3>
+                                <p>Website portofolio pribadi dengan HTML5, CSS3, dan JavaScript.</p>
+                                <div class="project-tags">
+                                    <span>#JavaScript</span>
+                                    <span>#HTML</span>
+                                    <span>#CSS</span>
+                                </div>
+                                <a href="project-detail-portofolio.html" class="btn btn-detail">Lihat Detail</a>
+                            </div>
+                            <div class="project-card">
+                                <img src="Image/Calculator.jpg" alt="Thumbnail Project Aplikasi Kalkulator Sederhana">
+                                <h3>Aplikasi Kalkulator Sederhana</h3>
+                                <p>Aplikasi kalkulator berbasis web untuk melatih DOM manipulation dan event handling.</p>
+                                <div class="project-tags">
+                                    <span>#JavaScript</span>
+                                    <span>#HTML</span>
+                                    <span>#CSS</span>
+                                    <span>#Frontend</span>
+                                </div>
+                                <a href="project-detail-cybertron-calculator.html" class="btn btn-detail">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </section>
+
+                </article>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <p>&copy; 2025 Dhoni Prasetya. All rights reserved.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/1412240028" target="_blank">GitHub</a>
+                        <a href="https://www.linkedin.com/in/dhoni-prasetya-049980347/" target="_blank">LinkedIn</a>
+                        <a href="https://www.instagram.com/dhniprasetya_/" target="_blank">Instagram</a>
+                        <a href="mailto:dhoniprasetya3@gmail.com">Email</a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </footer>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

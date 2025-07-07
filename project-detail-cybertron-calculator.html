@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Project - Cybertron Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="sidebar-nav">
+        <div class="sidebar-header">
+            <div class="logo">
+                <h1>Dhoni Prasetya</h1>
+            </div>
+            </div>
+        <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About Me</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#blog">Blog</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2025 Dhoni Prasetya</p>
+        </div>
+    </nav>
+
+    <div id="main-content">
+        <header class="top-header-mobile">
+            <div class="container">
+                <div class="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="logo">
+                    <h1>Dhoni Prasetya</h1>
+                </div>
+            </div>
+        </header>
+
+        <main class="project-detail-page">
+            <div class="container">
+                <article>
+                    <h1 class="project-title">Cybertron Calculator</h1>
+                    <div class="project-meta">
+                        <span class="tech-stack">Tech Stack: HTML, CSS, JavaScript</span>
+                        <a href="https://github.com/1412240028/your-calculator-repo" target="_blank" class="github-link">Link GitHub Project Ini</a>
+                        <a href="https://cybertron-calculator.netlify.app/" target="_blank" class="live-demo-link">Live Demo Project Ini</a>
+                        </div>
+
+                    <div class="project-media">
+                        <img src="Image/Calculator.jpg" alt="Gambar Demo Cybertron Calculator">
+                    </div>
+
+                    <div class="project-description">
+                        <h2>Ringkasan Project</h2>
+                        <p>Cybertron Calculator adalah proyek kalkulator interaktif berbasis web yang saya kembangkan dengan desain futuristik ala Cybertron. Proyek ini menjadi ajang pendalaman saya dalam HTML, CSS, dan JavaScript, khususnya dalam manipulasi DOM, penanganan event, serta implementasi fitur kompleks. Kalkulator ini mampu melakukan operasi aritmatika dasar, dilengkapi dengan fitur memori, histori perhitungan, penyesuaian ukuran font dinamis, dan *theme toggle* (dark/light mode), semua dengan antarmuka yang intuitif dan responsif. Fokus utamanya adalah pada logika JavaScript di sisi klien untuk memproses input pengguna dan menampilkan hasil secara dinamis, sekaligus menampilkan kemampuan desain UI yang unik.</p>
+
+                        <h2>Fitur Utama</h2>
+                        <ul>
+                            <li>Melakukan operasi aritmatika dasar: penjumlahan (+), pengurangan (-), perkalian (×), dan pembagian (÷), dengan penanganan desimal dan error (khususnya pembagian dengan nol).</li>
+                            <li>Fitur **Memory (MC, MR, M-, M+)** yang memungkinkan penyimpanan, pengambilan, penambahan, dan pengurangan nilai dari memori.</li>
+                            <li>**Histori Perhitungan** yang dapat menyimpan hingga 10 operasi terakhir dan persisten menggunakan *localStorage*.</li>
+                            <li>**Dark & Light Theme Toggle** untuk mengubah tampilan antara mode gelap dan terang, disimpan juga di *localStorage*.</li>
+                            <li>Antarmuka pengguna berbasis tombol yang familiar dengan desain futuristik ala Cybertron.</li>
+                            <li>**Penyesuaian Ukuran Font Dinamis** pada layar kalkulator agar angka panjang tetap terbaca dengan baik.</li>
+                            <li>Dukungan penuh **Keyboard** untuk input angka dan operasi, meningkatkan efisiensi penggunaan.</li>
+                            <li>Desain responsif agar dapat digunakan dengan baik di desktop maupun perangkat mobile.</li>
+                        </ul>
+
+                        <h2>Proses Pengembangan</h2>
+                        <p>Proyek ini dimulai dengan mendesain tata letak tombol kalkulator menggunakan HTML. Kemudian, CSS digunakan untuk styling agar tampilan terlihat rapi, modern, responsif, dan memiliki estetika "Cybertron" yang khas dengan efek *glow*. Bagian inti dari proyek ini adalah logika JavaScript yang bertanggung jawab atas seluruh fungsionalitas kalkulator, termasuk implementasi kelas `Calculator` untuk mengelola *state* dan fungsi-fungsi seperti penanganan memori (`handleMemory`), pengelolaan histori (`addHistory`, `renderHistory`), *theme toggle* (`toggleTheme`), dan penyesuaian ukuran font (`adjustFontSize`).</p>
+                        <pre><code>
+// Contoh snippet JavaScript untuk menangani klik tombol (dari implementasi riil)
+class Calculator {
+    // ... constructor dan properti lainnya ...
+
+    handleMemory(action) {
+        // Logika untuk MC, MR, M+, M-
+    }
+
+    addHistory(item) {
+        // Logika untuk menambah dan menyimpan histori
+    }
+
+    toggleTheme() {
+        // Logika untuk mengubah dan menyimpan tema
+    }
+
+    adjustFontSize() {
+        // Logika untuk menyesuaikan ukuran font dinamis
+    }
+
+    // ... metode lainnya seperti compute, updateDisplay, dll.
+}
+                        </code></pre>
+
+                        <h2>Pembelajaran dan Kesimpulan</h2>
+                        <p>Melalui proyek Cybertron Calculator, saya mendapatkan pemahaman mendalam tentang integrasi HTML, CSS, dan JavaScript untuk membangun aplikasi web yang fungsional dan estetik. Saya belajar mengimplementasikan fungsionalitas kompleks seperti manajemen memori dan histori perhitungan, serta fitur *user-centric* seperti *dark/light theme* dan penyesuaian font dinamis. Proyek ini juga mengasah kemampuan saya dalam mendesain antarmuka pengguna yang unik dan responsif, sekaligus memperkuat pemahaman tentang penanganan event dan optimalisasi *client-side performance*. Ini adalah latihan yang sangat baik dalam mengaplikasikan logika pemrograman dan *problem-solving* dalam pengembangan *front-end*.</p>
+                    </div>
+
+                    <section class="related-projects">
+                        <h2>Project Terkait</h2>
+                        <div class="project-grid">
+                            <div class="project-card">
+                                <img src="Image/Website-Portofolio.jpg" alt="Thumbnail Website Portofolio Dhoni Prasetya">
+                                <h3>Website Portofolio Dhoni Prasetya</h3>
+                                <p>Website portofolio pribadi dengan HTML5, CSS3, dan JavaScript.</p>
+                                <div class="project-tags">
+                                    <span>#JavaScript</span>
+                                    <span>#HTML</span>
+                                    <span>#CSS</span>
+                                </div>
+                                <a href="project-detail-portofolio.html" class="btn btn-detail">Lihat Detail</a>
+                            </div>
+                            <div class="project-card">
+                                <img src="Image/Kasir.jpg" alt="Thumbnail Project Kasir UD.Anugrah">
+                                <h3>Kasir UD.Anugrah</h3>
+                                <p>Website sistem kasir untuk UD. Anugrah menggunakan HTML5, CSS3, dan JavaScript.</p>
+                                <div class="project-tags">
+                                    <span>#JavaScript</span>
+                                    <span>#HTML</span>
+                                    <span>#CSS</span>
+                                </div>
+                                <a href="project-detail-kasir-udanugrah.html" class="btn btn-detail">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </section>
+
+                </article>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <p>&copy; 2025 Dhoni Prasetya. All rights reserved.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/1412240028" target="_blank">GitHub</a>
+                        <a href="https://www.linkedin.com/in/dhoni-prasetya-049980347/" target="_blank">LinkedIn</a>
+                        <a href="https://www.instagram.com/dhniprasetya_/" target="_blank">Instagram</a>
+                        <a href="mailto:dhoniprasetya3@gmail.com">Email</a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </footer>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

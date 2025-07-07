@@ -1,0 +1,923 @@
+/* ===================================== */
+/* GLOBAL STYLES & RESET                 */
+/* ===================================== */
+
+/* --- START NEW CSS --- */
+/* CSS Variables for colors (Custom Properties) */
+:root {
+    --color-deep-indigo: #1a1a2e; /* Base background gelap */
+    --color-almost-black: #0f0a1d; /* Sangat gelap, hampir hitam */
+    --color-dark-purple: #2a003f; /* Dark Purple untuk card/input */
+
+    --color-cyan-neon: #00bcd4; /* Aqua/Cyan neon - Primary Accent */
+    --color-cyan-light: #00e5ff; /* Cyan lebih terang untuk hover */
+
+    --color-magenta-neon: #ff00ff; /* Magenta neon - Secondary Accent */
+    --color-magenta-dark: #6a0572; /* Dark Purple - Terkait magenta */
+    --color-purple-darker: #3f0071; /* Darker Purple - Terkait magenta */
+    --color-purple-neon-border: #8e00b3; /* Purple neon border */
+    --color-reddish-purple-hover: #9b2226; /* Dark Reddish-purple saat hover */
+
+
+    --color-text-light: #e0e0e0; /* Warna teks terang */
+    --color-text-blueish: #b0c4de; /* Abu-abu kebiruan */
+    --color-text-subtle: #999; /* Warna teks pudar */
+}
+/* --- END NEW CSS --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Penting untuk layout responsive */
+}
+
+html {
+    scroll-behavior: smooth; /* Membuat scroll antar section lebih halus */
+}
+
+body {
+    font-family: 'Consolas', 'Roboto Mono', monospace; /* Font coding/futuristic */
+    line-height: 1.6;
+    color: var(--color-text-light); /* Menggunakan variabel */
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
+}
+
+.container {
+    max-width: 1200px; /* Lebar maksimal konten */
+    margin: 0 auto; /* Tengahin konten */
+    padding: 0 20px; /* Padding di kiri dan kanan */
+}
+
+/* Link Styles */
+a {
+    color: var(--color-cyan-neon); /* Menggunakan variabel */
+    text-decoration: none; /* Hilangkan garis bawah default */
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-magenta-neon); /* Menggunakan variabel */
+    text-decoration: underline; /* Munculkan garis bawah saat hover */
+}
+
+/* Button Styles */
+.btn {
+    display: inline-block;
+    padding: 12px 25px; /* Padding sedikit lebih besar */
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--color-cyan-neon); /* Menggunakan variabel */
+    color: var(--color-deep-indigo); /* Menggunakan variabel */
+    border: none;
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); /* Masih hardcode karena ada alpha di sini, bisa pakai rgba(var(--rgb-cyan-neon), 0.5) jika mau lebih advance */
+}
+
+.btn-primary:hover {
+    background-color: var(--color-cyan-light); /* Menggunakan variabel */
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.7); /* Masih hardcode */
+}
+
+.btn-secondary {
+    background-color: var(--color-magenta-dark); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    border: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
+    box-shadow: 0 0 8px rgba(255, 0, 255, 0.3); /* Masih hardcode */
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-reddish-purple-hover); /* Menggunakan variabel */
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(255, 0, 255, 0.5); /* Masih hardcode */
+}
+
+.btn-detail {
+    background-color: var(--color-purple-darker); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    border: 1px solid var(--color-purple-neon-border); /* Menggunakan variabel */
+    font-size: 0.9em;
+    padding: 8px 15px;
+    box-shadow: 0 0 5px rgba(142, 0, 179, 0.3); /* Masih hardcode */
+}
+
+.btn-detail:hover {
+    background-color: #5a009c; /* Masih hardcode */
+    box-shadow: 0 0 8px rgba(142, 0, 179, 0.5); /* Masih hardcode */
+}
+
+/* Section Headings */
+h2 {
+    font-size: 2.8em; /* Ukuran judul lebih besar */
+    color: var(--color-magenta-neon); /* Menggunakan variabel */
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.7), 0 0 20px rgba(255, 0, 255, 0.3); /* Masih hardcode */
+    letter-spacing: 1px;
+}
+
+/* ===================================== */
+/* SIDEBAR NAVIGASI                      */
+/* ===================================== */
+.sidebar-nav {
+    width: 250px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--color-almost-black); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5); /* Masih hardcode */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+    border-right: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
+}
+
+.sidebar-nav .sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(0, 188, 212, 0.3); /* Masih hardcode */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-nav .logo h1 {
+    font-size: 1.8em;
+    margin: 0;
+    color: var(--color-cyan-neon); /* Menggunakan variabel */
+    text-shadow: 0 0 8px rgba(0, 188, 212, 0.7); /* Masih hardcode */
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 20px 0;
+    flex-grow: 1;
+}
+
+.sidebar-nav ul li a {
+    display: block;
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+    padding: 15px 20px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+    border-left: 3px solid transparent; /* Border kiri transparan default */
+}
+
+.sidebar-nav ul li a:hover {
+    background-color: rgba(0, 188, 212, 0.1); /* Masih hardcode */
+    color: var(--color-cyan-light); /* Menggunakan variabel */
+    text-decoration: none;
+    border-left: 3px solid var(--color-cyan-light); /* Menggunakan variabel */
+    text-shadow: 0 0 5px rgba(0, 229, 255, 0.5); /* Masih hardcode */
+}
+
+.sidebar-nav .sidebar-footer {
+    padding: 20px;
+    font-size: 0.8em;
+    text-align: center;
+    color: rgba(224,224,224,0.6); /* Masih hardcode */
+    border-top: 1px solid rgba(0, 188, 212, 0.2); /* Masih hardcode */
+}
+
+/* KONTEN UTAMA (Bergeser karena Sidebar) */
+#main-content {
+    margin-left: 250px;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* ===================================== */
+/* TOP HEADER (Hanya untuk Mobile)       */
+/* ===================================== */
+.top-header-mobile {
+    display: none;
+    background-color: var(--color-almost-black); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Masih hardcode */
+    border-bottom: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
+}
+
+.top-header-mobile .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-header-mobile .logo h1 {
+    font-size: 1.8em;
+    margin: 0;
+    color: var(--color-cyan-neon); /* Menggunakan variabel */
+}
+
+.top-header-mobile .search-bar {
+    display: flex;
+    align-items: center;
+}
+
+.top-header-mobile .search-bar input {
+    padding: 8px 12px;
+    border: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    border-radius: 5px;
+    margin-right: 5px;
+    font-size: 0.9em;
+}
+.top-header-mobile .search-bar input::placeholder {
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+}
+
+
+.top-header-mobile .search-bar button {
+    background-color: var(--color-magenta-dark); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    border: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Hamburger Menu */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+.hamburger-menu span {
+    height: 3px;
+    width: 25px;
+    background-color: var(--color-cyan-neon); /* Menggunakan variabel */
+    margin-bottom: 4px;
+    border-radius: 2px;
+    transition: all 0.3s ease; /* Tambah transisi untuk animasi */
+}
+
+/* Animasi Hamburger ke X */
+.hamburger-menu.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-menu.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+
+/* ===================================== */
+/* SECTION STYLES (DENGAN PEMBATAS) */
+/* ===================================== */
+
+/* Base section padding */
+section {
+    padding: 80px 0;
+    position: relative; /* Untuk pseudo-element separator */
+    overflow: hidden; /* Pastikan tidak ada scroll horizontal jika ada efek shadow */
+}
+
+/* Hapus border untuk section terakhir */
+section:last-of-type {
+    border-bottom: none;
+}
+
+/* Separator visual */
+section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%; /* Lebar separator */
+    height: 1px; /* Ketebalan separator */
+    background-image: linear-gradient(to right, rgba(0, 188, 212, 0), var(--color-magenta-neon), rgba(0, 188, 212, 0)); /* Menggunakan variabel */
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.7); /* Masih hardcode */
+    opacity: 0.7;
+}
+
+/* Hapus separator untuk section terakhir */
+section:last-of-type::after, footer::after {
+    display: none;
+}
+
+
+/* Alternating Background Colors (Cyberpunk Edition) */
+.hero {
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
+}
+
+.about {
+    background-color: var(--color-almost-black); /* Menggunakan variabel */
+}
+
+.experience {
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
+}
+
+.skills {
+    background-color: var(--color-almost-black); /* Menggunakan variabel */
+}
+
+.projects {
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
+}
+
+.blog {
+    background-color: var(--color-almost-black); /* Menggunakan variabel */
+}
+
+.contact {
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
+}
+
+
+/* ===================================== */
+/* HERO SECTION                          */
+/* ===================================== */
+.hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 700px;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    color: var(--color-cyan-neon); /* Menggunakan variabel */
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 0 0 15px rgba(0, 188, 212, 0.8); /* Masih hardcode */
+}
+
+.hero-content p {
+    font-size: 1.1em;
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.6), inset 0 0 10px rgba(0, 188, 212, 0.4); /* Masih hardcode */
+    border: 3px solid var(--color-magenta-neon); /* Menggunakan variabel */
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: saturate(1.2) contrast(1.1); /* Sedikit efek visual */
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ===================================== */
+/* ABOUT ME SECTION                      */
+/* ===================================== */
+.about .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.about-text {
+    flex: 2;
+    max-width: 600px;
+    line-height: 1.8;
+    color: var(--color-text-light); /* Menggunakan variabel */
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    text-align: justify; /* Sudah ditambahkan sebelumnya */
+}
+
+.about-image {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+
+.profile-pic {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.6), inset 0 0 8px rgba(255, 0, 255, 0.4); /* Masih hardcode */
+    border: 3px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    filter: grayscale(0.2) contrast(1.1); /* Sedikit filter */
+}
+
+/* ===================================== */
+/* EXPERIENCE SECTION                    */
+/* ===================================== */
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.experience-item {
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); /* Masih hardcode */
+    border-left: 5px solid var(--color-magenta-neon); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+}
+
+.experience-item h3 {
+    font-size: 1.8em;
+    color: var(--color-cyan-neon); /* Menggunakan variabel */
+    margin-bottom: 5px;
+    text-shadow: 0 0 8px rgba(0, 188, 212, 0.5); /* Masih hardcode */
+}
+
+.experience-item .company-name {
+    font-weight: bold;
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+    margin-bottom: 5px;
+}
+
+.experience-item .duration {
+    font-style: italic;
+    color: var(--color-text-subtle); /* Menggunakan variabel */
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+.experience-item ul {
+    list-style: disc;
+    margin-left: 20px;
+    color: var(--color-text-light); /* Menggunakan variabel */
+}
+
+.experience-item ul li {
+    margin-bottom: 8px;
+}
+
+/* ===================================== */
+/* SKILLS SECTION                        */
+/* ===================================== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.skill-category {
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); /* Masih hardcode */
+    border-left: 5px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+}
+
+.skill-category h3 {
+    font-size: 1.6em;
+    color: var(--color-magenta-neon); /* Menggunakan variabel */
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.5); /* Masih hardcode */
+}
+
+.skill-category ul {
+    list-style: none; /* Hapus bullet default */
+    padding: 0;
+}
+
+.skill-category ul li {
+    background-color: rgba(0, 188, 212, 0.1); /* Latar belakang item skill */
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(0, 188, 212, 0.3); /* Border skill item */
+}
+
+.skill-category ul li::before {
+    content: '›'; /* Menggunakan karakter khusus */
+    color: var(--color-cyan-light); /* Menggunakan variabel */
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* ===================================== */
+/* PROJECTS SECTION                      */
+/* ===================================== */
+.project-media {
+    text-align: center; /* Ini buat nengahin gambar secara horizontal */
+    margin-bottom: 20px; /* Bikin ada sedikit jarak di bawah gambar */
+    overflow: hidden; /* Penting! Mencegah gambar keluar dari containernya */
+}
+
+.project-media img {
+    max-width: 100%; /* Pastikan gambar tidak lebih lebar dari containernya */
+    height: auto; /* Jaga rasio aspek gambar biar nggak gepeng/melar */
+    display: block; /* Penting! Agar 'margin: auto' bisa berfungsi */
+    margin: 0 auto; /* Ini yang bikin gambar bener-bener di tengah */
+    border-radius: 8px; /* Opsi: Kasih sedikit border-radius biar lebih smooth */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Opsi: Kasih sedikit bayangan biar estetik */
+}
+.project-grid, .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project-card, .blog-card {
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    border-radius: 8px;
+    overflow: hidden; /* Pastikan gambar tidak keluar dari sudut */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5); /* Masih hardcode */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover, .blog-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 6px 25px rgba(255, 0, 255, 0.6); /* Masih hardcode */
+}
+
+.project-card img, .blog-card img {
+    width: 100%;
+    height: 200px; /* Tinggi gambar yang konsisten */
+    object-fit: cover; /* Pastikan gambar mengisi area tanpa terdistorsi */
+    object-position: top; /* Posisikan gambar di tengah */
+    border-bottom: 1px solid rgba(255, 0, 255, 0.3); /* Masih hardcode */
+}
+
+.project-card h3, .blog-card h3 {
+    font-size: 1.5em;
+    color: var(--color-cyan-neon); /* Menggunakan variabel */
+    margin: 15px 15px 10px;
+    text-shadow: 0 0 5px rgba(0, 188, 212, 0.5); /* Masih hardcode */
+}
+
+.project-card p, .blog-card p {
+    font-size: 0.95em;
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+    padding: 0 15px;
+    margin-bottom: 15px;
+    flex-grow: 1; /* Agar konten deskripsi memenuhi ruang */
+    text-align: justify; /* Tambahkan ini */
+}
+
+.project-card .project-tags {
+    padding: 0 15px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto; /* Mendorong tag ke bawah */
+}
+
+.project-card .project-tags span {
+    background-color: rgba(0, 188, 212, 0.15); /* Warna tag */
+    color: var(--color-cyan-light); /* Warna teks tag */
+    font-size: 0.8em;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 188, 212, 0.3); /* Border tag */
+}
+
+.project-card .btn-detail, .blog-card .btn-detail {
+    margin: 0 15px 15px;
+    text-align: center;
+    width: calc(100% - 30px); /* Sesuaikan lebar tombol dengan padding */
+}
+
+/* ===================================== */
+/* BLOG SECTION                          */
+/* ===================================== */
+.blog-card .blog-date {
+    font-size: 0.85em;
+    color: var(--color-text-subtle); /* Menggunakan variabel */
+    padding: 0 15px;
+    margin-bottom: 10px;
+}
+
+/* ===================================== */
+/* CONTACT SECTION                       */
+/* ===================================== */
+.contact-intro {
+    text-align: center;
+    font-size: 1.1em;
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+    margin-bottom: 30px;
+}
+
+.contact-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--color-almost-black); /* Menggunakan variabel */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.6); /* Masih hardcode */
+    border: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
+}
+
+.contact-form-container .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form-container label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text-light); /* Menggunakan variabel */
+    font-weight: bold;
+}
+
+.contact-form-container input[type="text"],
+.contact-form-container input[type="email"],
+.contact-form-container textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    border: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
+    border-radius: 5px;
+    color: var(--color-text-light); /* Menggunakan variabel */
+    font-family: 'Consolas', monospace;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form-container input[type="text"]::placeholder,
+.contact-form-container input[type="email"]::placeholder,
+.contact-form-container textarea::placeholder {
+    color: var(--color-text-subtle); /* Menggunakan variabel */
+}
+
+.contact-form-container input[type="text"]:focus,
+.contact-form-container input[type="email"]:focus,
+.contact-form-container textarea:focus {
+    border-color: var(--color-cyan-light); /* Menggunakan variabel */
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.5); /* Masih hardcode */
+    outline: none;
+}
+
+.contact-form-container textarea {
+    resize: vertical; /* Hanya izinkan resize vertikal */
+    min-height: 120px;
+}
+
+.contact-form-container .btn-primary {
+    width: auto; /* Biarkan tombol mengambil lebar sesuai konten */
+    display: block; /* Agar tombol berada di baris baru */
+    margin: 20px auto 0; /* Tengahin tombol */
+}
+
+.error-message {
+    color: #ff4d4d; /* Merah cerah untuk error */
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block; /* Pastikan pesan error di baris baru */
+}
+
+input.invalid, textarea.invalid {
+    border-color: #ff4d4d !important; /* Paksa border merah */
+    box-shadow: 0 0 8px rgba(255, 77, 77, 0.5) !important; /* Tambah shadow merah */
+}
+
+
+/* ===================================== */
+/* FOOTER                                */
+/* ===================================== */
+footer {
+    background-color: var(--color-almost-black); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.5); /* Masih hardcode */
+}
+
+footer .footer-content {
+    margin-bottom: 20px;
+}
+
+footer .social-links a {
+    color: var(--color-text-light); /* Menggunakan variabel */
+    margin: 0 10px;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+footer .social-links a:hover {
+    color: var(--color-magenta-neon); /* Menggunakan variabel */
+    text-decoration: none;
+}
+
+footer .footer-nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* Agar bisa wrap di mobile */
+}
+
+footer .footer-nav ul li a {
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+    font-size: 0.9em;
+}
+
+footer .footer-nav ul li a:hover {
+    color: var(--color-cyan-light); /* Menggunakan variabel */
+}
+
+
+/* ===================================== */
+/* RESPONSIVE DESIGN (Media Queries)     */
+/* ===================================== */
+
+/* Untuk layar di bawah 992px (ukuran tablet/mobile) */
+@media (max-width: 992px) {
+    /* Sembunyikan sidebar di desktop, munculkan di mobile */
+    .sidebar-nav {
+        transform: translateX(-100%); /* Sembunyikan sidebar */
+        box-shadow: none; /* Hapus shadow saat tersembunyi */
+        border-right: none;
+    }
+
+    .sidebar-nav.active {
+        transform: translateX(0); /* Munculkan sidebar */
+        box-shadow: 2px 0 10px rgba(0,0,0,0.5); /* Munculkan shadow saat aktif */
+        border-right: 1px solid var(--color-cyan-neon); /* Munculkan border */
+    }
+
+    /* main-content tidak lagi memiliki margin-left di mobile */
+    #main-content {
+        margin-left: 0;
+    }
+
+    /* Hamburger menu dan top-header-mobile muncul */
+    .top-header-mobile {
+        display: flex;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+
+    /* Body scroll behavior saat sidebar terbuka */
+    body.sidebar-open {
+        overflow: hidden; /* Mencegah scroll body saat sidebar terbuka */
+    }
+
+    /* Hero section untuk mobile */
+    .hero .container {
+        flex-direction: column-reverse; /* Gambar di atas teks */
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    /* About section untuk mobile */
+    .about-content {
+        flex-direction: column;
+    }
+
+    .about-text {
+        order: 2; /* Pindah teks ke bawah gambar */
+    }
+
+    .about-image {
+        order: 1; /* Pindah gambar ke atas teks */
+    }
+
+    /* Skills grid untuk mobile */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Project dan Blog grid untuk mobile */
+    .project-grid, .blog-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Untuk layar di bawah 768px (hp kecil) */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2em;
+    }
+
+    .hero-content p {
+        font-size: 0.95em;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .project-grid, .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card, .blog-card {
+        margin: 0 auto;
+        max-width: 350px;
+    }
+
+    .footer-nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* About Section */
+    .profile-pic {
+        width: 200px;
+        height: 200px;
+    }
+
+    /* Experience Section */
+    .experience-item {
+        padding: 20px;
+    }
+
+    .experience-item h3 {
+        font-size: 1.6em;
+    }
+
+    /* Skills Section */
+    .skill-category h3 {
+        font-size: 1.4em;
+    }
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 900; /* Di bawah sidebar */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+.sidebar-open .sidebar-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
