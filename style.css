@@ -586,6 +586,31 @@ section:last-of-type::after, footer::after {
     color: var(--color-text-light); /* Menggunakan variabel */
 }
 
+.project-media img {
+    max-width: 80%; /* Atur lebar maksimum gambar, sesuaikan angkanya jika perlu */
+    height: auto; /* Pastikan tinggi otomatis agar proporsi gambar terjaga */
+    display: block; /* Penting untuk bisa menengahkan dengan margin auto */
+    margin: 0 auto; /* Ini yang bikin gambar di tengah */
+    border-radius: 8px; /* Opsi: Kasih sedikit lengkungan di sudut gambar biar makin cakep */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Opsi: Kasih bayangan tipis */
+}
+
+.project-detail-page .project-media img {
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    /* Tambahan styling lain jika diperlukan untuk spesifik halaman ini */
+}
+
+.blog-media img {
+    max-width: 80%; /* Atur lebar maksimum gambar, sesuaikan angkanya jika perlu */
+    height: auto; /* Pastikan tinggi otomatis agar proporsi gambar terjaga */
+    display: block; /* Penting untuk bisa menengahkan dengan margin auto */
+    margin: 0 auto; /* Ini yang bikin gambar di tengah */
+    border-radius: 8px; /* Opsi: Kasih sedikit lengkungan di sudut gambar biar makin cakep */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Opsi: Kasih bayangan tipis */
+}
 
 .project-grid, .blog-grid {
     display: grid;
