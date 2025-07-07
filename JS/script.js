@@ -8,6 +8,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const contactForm = document.getElementById('contactForm'); // Ambil elemen formulir kontak
     const sidebarOverlay = document.querySelector('.sidebar-overlay'); // Elemen overlay
 
+    // --- Elemen Filter & Search BARU ---
+    const searchInput = document.getElementById('searchInput');
+    const tagFilter = document.getElementById('tagFilter');
+
     // --- Fungsi Toggle Sidebar ---
     const toggleSidebar = () => {
         sidebarNav.classList.toggle('active');
@@ -84,76 +88,161 @@ document.addEventListener('DOMContentLoaded', function() {
     // --- START DOM MANIPULATION & EVENT DELEGATION UNTUK PROJECTS ---
 
     // 1. Data Project (Array of Objects)
+    // PASTIKAN SEMUA PROYEKMU ADA DI SINI DENGAN PATH GAMBAR YANG BENAR
     const myProjects = [
         {
-            title: "Cybertron Calculator",
-            description: "Aplikasi web kalkulator bertema neon yang ramping yang dibuat dengan HTML, CSS, dan JavaScript. Menampilkan operasi aritmatika dasar dengan UI futuristik.",
-            image: "Image/Calculator.jpg",
-            tags: ["JavaScript", "HTML", "CSS", "Frontend"],
-            detailLink: "project-detail-cybertron-calculator.html"
+            name: 'SynthCalc',
+            image: 'Image/Calculator.jpg', 
+            description: 'Kalkulator digital dengan UI terinspirasi Cybertron, menampilkan presisi kalkulasi dan desain antarmuka futuristik yang imersif.',
+            tags: ['HTML', 'CSS', 'JavaScript', 'Frontend', 'Web'],
+            detailUrl: 'project-detail-cybertron-calculator.html'
         },
         {
-            title: "Sistem Kasir UD. Anugrah",
-            description: "Sistem point-of-sale (POS) berbasis web untuk UD. Anugrah, dirancang untuk mengefisienkan penjualan dan pengelolaan inventaris bagi usaha kecil.",
-            image: "Image/Kasir.jpg",
-            tags: ["PHP", "MySQL", "Web Development", "Backend"],
-            detailLink: "project-detail-kasir-udanugrah.html"
+            name: 'KasirKu',
+            image: 'Image/Kasir.jpg',
+            description: 'Sistem Point-of-Sale (POS) berbasis web yang efisien, mengoptimalkan pengelolaan transaksi dan inventori untuk UD. Anugrah, meningkatkan akurasi data dan kecepatan layanan.',
+            tags: ['PHP', 'MySQL', 'JavaScript', 'Backend', 'Fullstack', 'Database'],
+            detailUrl: 'project-detail-kasir-udanugrah.html'
         },
         {
-            title: "Website Portofolio Ini",
-            description: "Situs web portofolio ini! Dikembangkan dari awal menggunakan HTML5, CSS3, dan Vanilla JavaScript modern, dengan fokus pada desain responsif dan estetika yang unik.",
-            image: "Image/Website-Portofolio.jpg",
-            tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-            detailLink: "project-detail-portofolio.html"
+            name: 'D-Force',
+            image: 'Image/Website-Portofolio.jpg',
+            description: 'Portofolio digital interaktif yang didesain responsif, menjadi showcase komprehensif proyek-proyek dan keahlian saya dalam pengembangan web, dari frontend hingga backend.',
+            tags: ['HTML', 'CSS', 'JavaScript', 'Frontend', 'Responsive', 'Web Design'],
+            detailUrl: 'project-detail-portofolio.html'
+        },
+        {
+            name: 'AbsenSmart',
+            image: 'Image/mobile-absensi.jpg', // Ganti dengan nama file gambar yang relevan
+            description: 'Aplikasi mobile absensi kampus berbasis QR Code, dirancang untuk mempermudah dan mempercepat proses kehadiran mahasiswa serta mengoptimalkan pencatatan data absensi secara real-time.',
+            tags: ['React Native', 'JavaScript', 'Mobile Development', 'Frontend', 'Firebase', 'Android', 'iOS'],
+            detailUrl: 'project-detail-mobile-absensi.html' // Buat file HTML detailnya nanti ya!
+        },
+        {
+            name: 'FlowBoard',
+            image: 'Image/todo-realtime.jpg', // Ganti dengan path gambar yang sesuai
+            description: 'Platform to-do list kolaboratif dengan sinkronisasi real-time, memungkinkan tim untuk mengelola, berbagi, dan melacak progres tugas secara efisien dari mana saja.',
+            tags: ['JavaScript', 'Node.js', 'Express.js', 'Socket.IO', 'MongoDB', 'Fullstack', 'Web'],
+            detailUrl: 'project-detail-todo-realtime.html'
+        },
+        {
+            name: 'D.CodeForge',
+            image: 'Image/coding-platform.jpg', // Ganti dengan path gambar yang sesuai
+            description: 'Lingkungan belajar coding interaktif berbasis web, dilengkapi editor kode langsung dan live preview, untuk memfasilitasi eksplorasi dan eksperimen bahasa pemrograman secara praktis.',
+            tags: ['JavaScript', 'Frontend', 'Web Development', 'Education', 'CodeMirror'],
+            detailUrl: 'project-detail-coding-platform.html'
         }
-        // Tambahkan project lain di sini jika ada
     ];
 
-    // 2. Fungsi untuk membuat elemen project card
+    // 1. Fungsi untuk membuat card proyek (TIDAK BERUBAH)
     const createProjectCard = (project) => {
         const projectCard = document.createElement('div');
         projectCard.classList.add('project-card');
 
         const img = document.createElement('img');
-        img.setAttribute('src', project.image);
-        img.setAttribute('alt', `Project image for ${project.title}`);
+        img.src = project.image;
+        img.alt = project.name;
         projectCard.appendChild(img);
 
-        const h3 = document.createElement('h3');
-        h3.textContent = project.title;
-        projectCard.appendChild(h3);
+        const title = document.createElement('h3');
+        title.textContent = project.name;
+        projectCard.appendChild(title);
 
-        const p = document.createElement('p');
-        p.textContent = project.description;
-        projectCard.appendChild(p);
+        const description = document.createElement('p');
+        description.textContent = project.description;
+        projectCard.appendChild(description);
 
-        const tagsDiv = document.createElement('div');
-        tagsDiv.classList.add('project-tags');
+        const tagsContainer = document.createElement('div');
+        tagsContainer.classList.add('project-tags');
         project.tags.forEach(tag => {
             const span = document.createElement('span');
             span.textContent = `#${tag}`;
-            tagsDiv.appendChild(span);
+            tagsContainer.appendChild(span);
         });
-        projectCard.appendChild(tagsDiv);
+        projectCard.appendChild(tagsContainer);
 
         const detailLink = document.createElement('a');
-        detailLink.setAttribute('href', project.detailLink);
-        detailLink.classList.add('btn', 'btn-detail');
+        detailLink.href = project.detailUrl;
+        detailLink.classList.add('btn', 'btn-primary', 'btn-detail');
         detailLink.textContent = 'Lihat Detail';
         projectCard.appendChild(detailLink);
 
         return projectCard;
     };
 
-    // 3. Menambahkan semua project ke DOM
-    if (projectGrid) {
-        projectGrid.innerHTML = '';
-        myProjects.forEach(project => {
-            const card = createProjectCard(project);
-            projectGrid.appendChild(card);
-        });
+    // --- Fungsi renderProjects (DIMODIFIKASI dari yang kamu berikan) ---
+    const renderProjects = (projectsToRender) => {
+        if (projectGrid) {
+            projectGrid.innerHTML = ''; // Kosongkan grid sebelum menambahkan proyek baru
+            if (projectsToRender.length === 0) {
+                // Tampilkan pesan jika tidak ada proyek yang ditemukan
+                projectGrid.innerHTML = '<p class="text-center" style="margin-top: 30px; color: var(--color-text-subtle);">Ups, proyek yang kamu cari tidak ditemukan!</p>';
+            } else {
+                projectsToRender.forEach(project => {
+                    const card = createProjectCard(project);
+                    projectGrid.appendChild(card);
+                });
+            }
+        }
+    };
 
-        // --- Event Delegation untuk tombol 'Lihat Detail' ---
+    // --- Fungsi applyFilters (LOGIKA FILTER UTAMA - BARU) ---
+    const applyFilters = () => {
+        const searchTerm = searchInput.value.toLowerCase(); // Ambil input pencarian
+        const selectedTag = tagFilter.value; // Ambil nilai tag yang dipilih
+
+        const filteredProjects = myProjects.filter(project => {
+            // Cek apakah proyek cocok dengan pencarian teks (nama, deskripsi, atau tags)
+            const matchesSearch = project.name.toLowerCase().includes(searchTerm) ||
+                                  project.description.toLowerCase().includes(searchTerm) ||
+                                  project.tags.some(tag => tag.toLowerCase().includes(searchTerm));
+
+            // Cek apakah proyek cocok dengan filter tag
+            const matchesTag = selectedTag === 'all' ||
+                               project.tags.some(tag => tag.toLowerCase() === selectedTag.toLowerCase());
+
+            // Proyek harus cocok dengan KEDUA kondisi (search DAN tag)
+            return matchesSearch && matchesTag;
+        });
+        renderProjects(filteredProjects); // Render proyek yang sudah difilter
+    };
+
+    // --- Fungsi generateTagOptions (MEMBUAT OPSI DROPDOWN TAG - BARU) ---
+    const generateTagOptions = () => {
+        if (tagFilter) {
+            const allTags = new Set(); // Gunakan Set untuk mendapatkan tag unik
+            myProjects.forEach(project => {
+                project.tags.forEach(tag => allTags.add(tag));
+            });
+
+            // Kosongkan dropdown kecuali opsi "Semua Tag" default
+            tagFilter.innerHTML = '<option value="all">Semua Tag</option>';
+
+            // Tambahkan setiap tag unik sebagai opsi
+            Array.from(allTags).sort().forEach(tag => { // Urutkan tag secara alfabetis
+                const option = document.createElement('option');
+                option.value = tag.toLowerCase(); // Nilai opsi adalah lowercase tag untuk perbandingan
+                option.textContent = tag; // Teks yang ditampilkan adalah tag aslinya
+                tagFilter.appendChild(option);
+            });
+        }
+    };
+
+    // --- Event Listeners untuk Search dan Filter (BARU) ---
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilters); // Panggil applyFilters setiap kali ada input
+    }
+    if (tagFilter) {
+        tagFilter.addEventListener('change', applyFilters); // Panggil applyFilters setiap kali filter tag berubah
+    }
+
+    // --- Panggilan Fungsi Saat Halaman Dimuat ---
+    // Pastikan fungsi ini dipanggil pertama kali agar data muncul
+    generateTagOptions(); // Isi dropdown tag
+    renderProjects(myProjects); // Tampilkan semua proyek di awal
+
+    // --- Event Delegation untuk Tombol Detail (Sudah ada di kode kamu) ---
+    if (projectGrid) {
         projectGrid.addEventListener('click', (event) => {
             const clickedButton = event.target.closest('.btn-detail');
             if (clickedButton) {
@@ -164,9 +253,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-
-    // --- END DOM MANIPULATION & EVENT DELEGATION UNTUK PROJECTS ---
-
 
     // --- START FORM HANDLING & VALIDATION ---
 

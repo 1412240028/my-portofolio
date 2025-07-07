@@ -493,6 +493,7 @@ section:last-of-type::after, footer::after {
 
 .experience-item ul li {
     margin-bottom: 8px;
+    text-align: justify;
 }
 
 /* ===================================== */
@@ -632,6 +633,78 @@ section:last-of-type::after, footer::after {
     margin: 0 15px 15px;
     text-align: center;
     width: calc(100% - 30px); /* Sesuaikan lebar tombol dengan padding */
+}
+/* ===================================== */
+/* SEARCH & FILTER STYLES                */
+/* ===================================== */
+.search-filter-container {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center; /* Nengahin input di layar besar */
+    padding: 0 20px; /* Jaga padding di mobile */
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 500px; /* Batasi lebar maksimalnya */
+    padding: 12px 20px;
+    border: 1px solid var(--color-cyan-neon);
+    border-radius: 25px; /* Bikin rounded */
+    background-color: var(--color-dark-purple);
+    color: var(--color-text-light);
+    font-size: 1em;
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.3);
+    transition: all 0.3s ease;
+}
+
+#searchInput::placeholder {
+    color: var(--color-text-subtle);
+    opacity: 0.8;
+}
+
+#searchInput:focus {
+    border-color: var(--color-magenta-neon);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+    outline: none;
+}
+#tagFilter {
+    width: 100%;
+    max-width: 200px; /* Batasi lebar dropdown */
+    padding: 12px 15px;
+    border: 1px solid var(--color-magenta-neon);
+    border-radius: 25px; /* Bikin rounded juga */
+    background-color: var(--color-dark-purple);
+    color: var(--color-text-light);
+    font-size: 1em;
+    appearance: none; /* Hilangkan default arrow di beberapa browser */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23e0e0e0%22%20d%3D%22M287%2C197.942L150.2%2C61.141c-7.772-7.772-20.395-7.772-28.167%2C0L5.33%2C197.942c-7.772%2C7.771-7.772%2C20.394%2C0%2C28.167c7.772%2C7.772%2C20.395%2C7.772%2C28.167%2C0l116.736-116.736L258.833%2C226.109c7.772%2C7.772%2C20.395%2C7.772%2C28.167%2C0C294.772%2C218.337%2C294.772%2C205.714%2C287%2C197.942z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+#tagFilter:focus {
+    border-color: var(--color-cyan-neon);
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
+    outline: none;
+}
+
+/* Penyesuaian untuk container saat ada dua elemen */
+.search-filter-container {
+    flex-direction: column; /* Ubah ke kolom di layar kecil */
+    align-items: center; /* Tengahin item */
+    gap: 15px; /* Jarak antar elemen */
+}
+
+@media (min-width: 768px) {
+    .search-filter-container {
+        flex-direction: row; /* Kembali ke baris di layar besar */
+        justify-content: center;
+        gap: 20px;
+    }
 }
 
 /* ===================================== */
