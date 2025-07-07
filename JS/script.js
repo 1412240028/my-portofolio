@@ -145,13 +145,16 @@ document.addEventListener('DOMContentLoaded', function() {
         img.alt = project.name;
         projectCard.appendChild(img);
 
+        const content = document.createElement('div');
+        content.classList.add('project-card-content');
+
         const title = document.createElement('h3');
         title.textContent = project.name;
-        projectCard.appendChild(title);
+        content.appendChild(title);
 
         const description = document.createElement('p');
         description.textContent = project.description;
-        projectCard.appendChild(description);
+        content.appendChild(description);
 
         const tagsContainer = document.createElement('div');
         tagsContainer.classList.add('project-tags');
@@ -160,137 +163,179 @@ document.addEventListener('DOMContentLoaded', function() {
             span.textContent = `#${tag}`;
             tagsContainer.appendChild(span);
         });
-        projectCard.appendChild(tagsContainer);
+        content.appendChild(tagsContainer);
 
         const detailLink = document.createElement('a');
         detailLink.href = project.detailUrl;
-        detailLink.classList.add('btn', 'btn-primary', 'btn-detail');
+        detailLink.classList.add('btn', 'btn-detail');
         detailLink.textContent = 'Lihat Detail';
-        projectCard.appendChild(detailLink);
+        content.appendChild(detailLink);
 
+        projectCard.appendChild(content);
         return projectCard;
     };
 
-    // --- Fungsi renderProjects (DIMODIFIKASI dari yang kamu berikan) ---
-    const renderProjects = (projectsToRender) => {
+    // 2. Fungsi untuk menampilkan proyek (filter & search)
+    const displayProjects = (projectsToDisplay) => {
         if (projectGrid) {
-            projectGrid.innerHTML = ''; // Kosongkan grid sebelum menambahkan proyek baru
-            if (projectsToRender.length === 0) {
-                // Tampilkan pesan jika tidak ada proyek yang ditemukan
-                projectGrid.innerHTML = '<p class="text-center" style="margin-top: 30px; color: var(--color-text-subtle);">Ups, proyek yang kamu cari tidak ditemukan!</p>';
+            projectGrid.innerHTML = ''; // Kosongkan grid sebelum mengisi ulang
+            if (projectsToDisplay.length === 0) {
+                projectGrid.innerHTML = '<p>Tidak ada proyek yang sesuai dengan kriteria Anda.</p>';
             } else {
-                projectsToRender.forEach(project => {
-                    const card = createProjectCard(project);
-                    projectGrid.appendChild(card);
+                projectsToDisplay.forEach(project => {
+                    projectGrid.appendChild(createProjectCard(project));
                 });
             }
         }
     };
 
-    // --- Fungsi applyFilters (LOGIKA FILTER UTAMA - BARU) ---
-    const applyFilters = () => {
-        const searchTerm = searchInput.value.toLowerCase(); // Ambil input pencarian
-        const selectedTag = tagFilter.value; // Ambil nilai tag yang dipilih
+    // 3. Fungsi untuk melakukan filter dan search
+    const filterAndSearchProjects = () => {
+        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+        const selectedTag = tagFilter ? tagFilter.value : 'all';
 
         const filteredProjects = myProjects.filter(project => {
-            // Cek apakah proyek cocok dengan pencarian teks (nama, deskripsi, atau tags)
             const matchesSearch = project.name.toLowerCase().includes(searchTerm) ||
-                                  project.description.toLowerCase().includes(searchTerm) ||
-                                  project.tags.some(tag => tag.toLowerCase().includes(searchTerm));
-
-            // Cek apakah proyek cocok dengan filter tag
-            const matchesTag = selectedTag === 'all' ||
-                               project.tags.some(tag => tag.toLowerCase() === selectedTag.toLowerCase());
-
-            // Proyek harus cocok dengan KEDUA kondisi (search DAN tag)
+                                  project.description.toLowerCase().includes(searchTerm);
+            const matchesTag = selectedTag === 'all' || project.tags.includes(selectedTag);
             return matchesSearch && matchesTag;
         });
-        renderProjects(filteredProjects); // Render proyek yang sudah difilter
+        displayProjects(filteredProjects);
     };
 
-    // --- Fungsi generateTagOptions (MEMBUAT OPSI DROPDOWN TAG - BARU) ---
-    const generateTagOptions = () => {
-        if (tagFilter) {
-            const allTags = new Set(); // Gunakan Set untuk mendapatkan tag unik
-            myProjects.forEach(project => {
-                project.tags.forEach(tag => allTags.add(tag));
-            });
+    // Inisialisasi tampilan proyek saat DOM selesai dimuat
+    displayProjects(myProjects);
 
-            // Kosongkan dropdown kecuali opsi "Semua Tag" default
-            tagFilter.innerHTML = '<option value="all">Semua Tag</option>';
-
-            // Tambahkan setiap tag unik sebagai opsi
-            Array.from(allTags).sort().forEach(tag => { // Urutkan tag secara alfabetis
-                const option = document.createElement('option');
-                option.value = tag.toLowerCase(); // Nilai opsi adalah lowercase tag untuk perbandingan
-                option.textContent = tag; // Teks yang ditampilkan adalah tag aslinya
-                tagFilter.appendChild(option);
-            });
-        }
-    };
-
-    // --- Event Listeners untuk Search dan Filter (BARU) ---
+    // Event listeners untuk search dan filter
     if (searchInput) {
-        searchInput.addEventListener('input', applyFilters); // Panggil applyFilters setiap kali ada input
+        searchInput.addEventListener('input', filterAndSearchProjects);
     }
     if (tagFilter) {
-        tagFilter.addEventListener('change', applyFilters); // Panggil applyFilters setiap kali filter tag berubah
+        tagFilter.addEventListener('change', filterAndSearchProjects);
     }
 
-    // --- Panggilan Fungsi Saat Halaman Dimuat ---
-    // Pastikan fungsi ini dipanggil pertama kali agar data muncul
-    generateTagOptions(); // Isi dropdown tag
-    renderProjects(myProjects); // Tampilkan semua proyek di awal
+    // --- END DOM MANIPULATION & EVENT DELEGATION UNTUK PROJECTS --
 
-    // --- Event Delegation untuk Tombol Detail (Sudah ada di kode kamu) ---
-    if (projectGrid) {
-        projectGrid.addEventListener('click', (event) => {
-            const clickedButton = event.target.closest('.btn-detail');
-            if (clickedButton) {
-                event.preventDefault();
-                const detailUrl = clickedButton.getAttribute('href');
-                console.log(`Tombol 'Lihat Detail' diklik! Mengarahkan ke: ${detailUrl}`);
-                window.location.href = detailUrl;
-            }
+    // --- START DOM MANIPULATION & EVENT DELEGATION UNTUK BLOG ---
+
+    // Data Blog (Array of Objects)
+    const myBlogs = [
+        {
+            title: 'Mengenal Dasar-Dasar HTML untuk Pemula',
+            image: 'Image/blog-html.jpg', // Ganti dengan path gambar yang sesuai
+            description: 'Panduan lengkap untuk memahami struktur dasar HTML, elemen penting, dan cara memulai membuat halaman web pertama Anda.',
+            tags: ['HTML', 'Web Development', 'Basic'],
+            date: '2025-05-20',
+            detailUrl: 'blog-post-html-basics.html' // Buat file HTML detailnya nanti ya!
+        },
+        {
+            title: 'Membuat Website Responsif dengan CSS Media Queries',
+            image: 'Image/blog-css-responsive.jpg', // Ganti dengan path gambar yang sesuai
+            description: 'Pelajari cara menggunakan Media Queries di CSS untuk menciptakan desain website yang adaptif dan terlihat bagus di semua perangkat.',
+            tags: ['CSS', 'Responsive Design', 'Frontend'],
+            date: '2025-06-10',
+            detailUrl: 'blog-post-css-responsive.html' // Buat file HTML detailnya nanti ya!
+        },
+        {
+            title: 'Pengantar JavaScript: Logika dan Interaktivitas Web',
+            image: 'Image/blog-javascript-intro.jpg', // Ganti dengan path gambar yang sesuai
+            description: 'Jelajahi konsep dasar JavaScript, mulai dari variabel, fungsi, hingga manipulasi DOM, untuk menambahkan interaktivitas pada website Anda.',
+            tags: ['JavaScript', 'Frontend', 'Programming'],
+            date: '2025-06-25',
+            detailUrl: 'blog-post-javascript-intro.html' // Buat file HTML detailnya nanti ya!
+        }
+    ];
+
+    // Fungsi untuk membuat card blog (mirip dengan project card)
+    const createBlogCard = (blog) => {
+        const blogCard = document.createElement('div');
+        blogCard.classList.add('blog-card');
+
+        const img = document.createElement('img');
+        img.src = blog.image;
+        img.alt = blog.title;
+        blogCard.appendChild(img);
+
+        const content = document.createElement('div');
+        content.classList.add('blog-card-content');
+
+        const title = document.createElement('h3');
+        title.textContent = blog.title;
+        content.appendChild(title);
+
+        const description = document.createElement('p');
+        description.textContent = blog.description;
+        content.appendChild(description);
+
+        const tagsContainer = document.createElement('div');
+        tagsContainer.classList.add('blog-tags');
+        blog.tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.textContent = `#${tag}`;
+            tagsContainer.appendChild(span);
         });
-    }
-    // --- END DOM MANIPULATION & EVENT DELEGATION UNTUK PROJECTS ---
+        content.appendChild(tagsContainer);
+
+        const dateSpan = document.createElement('span');
+        dateSpan.classList.add('blog-date');
+        dateSpan.textContent = `Tanggal: ${blog.date}`; // Tambah tanggal
+        content.appendChild(dateSpan);
+
+        const detailLink = document.createElement('a');
+        detailLink.href = blog.detailUrl;
+        detailLink.classList.add('btn', 'btn-detail');
+        detailLink.textContent = 'Baca Selengkapnya';
+        content.appendChild(detailLink);
+
+        blogCard.appendChild(content);
+        return blogCard;
+    };
+
+    // Fungsi untuk menampilkan blog posts
+    const displayBlogs = (blogsToDisplay) => {
+        if (blogGrid) {
+            blogGrid.innerHTML = ''; // Kosongkan grid sebelum mengisi ulang
+            if (blogsToDisplay.length === 0) {
+                blogGrid.innerHTML = '<p>Tidak ada postingan blog yang ditemukan.</p>';
+            } else {
+                blogsToDisplay.forEach(blog => {
+                    blogGrid.appendChild(createBlogCard(blog));
+                });
+            }
+        }
+    };
+
+    // Inisialisasi tampilan blog saat DOM selesai dimuat
+    displayBlogs(myBlogs);
+
+    // --- END DOM MANIPULATION & EVENT DELEGATION UNTUK BLOG ---
 
     // --- START FORM HANDLING & VALIDATION ---
-
-    // Fungsi helper untuk menampilkan pesan error
-    const showError = (element, message) => {
-        const errorSpan = document.getElementById(`${element.id}Error`);
-        if (errorSpan) {
-            errorSpan.textContent = message;
-            element.classList.add('invalid'); // Tambah kelas untuk gaya visual error
-        }
-    };
-
-    // Fungsi helper untuk menghapus pesan error
-    const clearError = (element) => {
-        const errorSpan = document.getElementById(`${element.id}Error`);
-        if (errorSpan) {
-            errorSpan.textContent = '';
-            element.classList.remove('invalid'); // Hapus kelas invalid
-        }
-    };
-
-    // Event Listener untuk Form Submit
     if (contactForm) {
-        contactForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Mencegah pengiriman formulir default
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah form submit default
 
             const nameInput = document.getElementById('name');
             const emailInput = document.getElementById('email');
             const messageInput = document.getElementById('message');
 
-            let isValid = true; // Flag untuk melacak status validasi keseluruhan
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
 
-            // Bersihkan error sebelumnya setiap kali submit
-            clearError(nameInput);
-            clearError(emailInput);
-            clearError(messageInput);
+            // Reset error messages
+            nameError.textContent = '';
+            emailError.textContent = '';
+            messageError.textContent = '';
+
+            let isValid = true;
+
+            const showError = (inputElement, message) => {
+                const errorSpan = inputElement.nextElementSibling; // Asumsi span error adalah sibling berikutnya
+                if (errorSpan && errorSpan.classList.contains('error-message')) {
+                    errorSpan.textContent = message;
+                }
+            };
 
             // Validasi Nama
             if (nameInput.value.trim() === '') {
@@ -298,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 isValid = false;
             }
 
-            // Validasi Email (regex sederhana)
+            // Validasi Email
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(emailInput.value.trim())) {
                 showError(emailInput, 'Email tidak valid!');

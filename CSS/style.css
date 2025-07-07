@@ -399,7 +399,7 @@ section:last-of-type::after, footer::after {
 }
 
 /* ===================================== */
-/* ABOUT ME SECTION                      */
+/* ABOUT ME SECTION */
 /* ===================================== */
 .about .container {
     display: flex;
@@ -446,7 +446,7 @@ section:last-of-type::after, footer::after {
 }
 
 /* ===================================== */
-/* EXPERIENCE SECTION                    */
+/* EXPERIENCE SECTION */
 /* ===================================== */
 .experience-list {
     display: flex;
@@ -497,7 +497,7 @@ section:last-of-type::after, footer::after {
 }
 
 /* ===================================== */
-/* SKILLS SECTION                        */
+/* SKILLS SECTION */
 /* ===================================== */
 .skills-grid {
     display: grid;
@@ -512,281 +512,285 @@ section:last-of-type::after, footer::after {
     padding: 25px;
     border-radius: 8px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.4); /* Masih hardcode */
-    border-left: 5px solid var(--color-cyan-neon); /* Menggunakan variabel */
-    color: var(--color-text-light); /* Menggunakan variabel */
+    border-top: 5px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    text-align: center;
 }
 
 .skill-category h3 {
     font-size: 1.6em;
     color: var(--color-magenta-neon); /* Menggunakan variabel */
     margin-bottom: 15px;
-    text-align: center;
     text-shadow: 0 0 8px rgba(255, 0, 255, 0.5); /* Masih hardcode */
 }
 
 .skill-category ul {
-    list-style: none; /* Hapus bullet default */
+    list-style: none;
     padding: 0;
 }
 
 .skill-category ul li {
-    background-color: rgba(0, 188, 212, 0.1); /* Latar belakang item skill */
-    padding: 8px 12px;
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    padding: 10px;
     margin-bottom: 10px;
     border-radius: 5px;
+    border: 1px solid rgba(0, 188, 212, 0.2); /* Masih hardcode */
+    font-size: 0.95em;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    border: 1px solid rgba(0, 188, 212, 0.3); /* Border skill item */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Masih hardcode */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.skill-category ul li::before {
-    content: '›'; /* Menggunakan karakter khusus */
+.skill-category ul li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 229, 255, 0.3); /* Masih hardcode */
+}
+
+.skill-category ul li i {
     color: var(--color-cyan-light); /* Menggunakan variabel */
-    font-weight: bold;
     font-size: 1.2em;
 }
 
 /* ===================================== */
-/* PROJECTS SECTION                      */
+/* PROJECTS SECTION */
 /* ===================================== */
-.project-media {
-    text-align: center; /* Ini buat nengahin gambar secara horizontal */
-    margin-bottom: 20px; /* Bikin ada sedikit jarak di bawah gambar */
-    overflow: hidden; /* Penting! Mencegah gambar keluar dari containernya */
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 40px;
 }
 
-.project-media img {
-    max-width: 100%; /* Pastikan gambar tidak lebih lebar dari containernya */
-    height: auto; /* Jaga rasio aspek gambar biar nggak gepeng/melar */
-    display: block; /* Penting! Agar 'margin: auto' bisa berfungsi */
-    margin: 0 auto; /* Ini yang bikin gambar bener-bener di tengah */
-    border-radius: 8px; /* Opsi: Kasih sedikit border-radius biar lebih smooth */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Opsi: Kasih sedikit bayangan biar estetik */
+.filter-controls input,
+.filter-controls select {
+    padding: 10px 15px;
+    border: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    border-radius: 5px;
+    font-size: 1em;
+    flex-grow: 1;
+    max-width: 300px;
 }
 
-.project-grid {
+.filter-controls input::placeholder {
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+}
+
+.filter-controls select option {
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
+}
+
+
+.project-grid, .blog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
-    max-width: 1000px;
-    margin: 0 auto;
 }
 
-.project-card {
+.project-card, .blog-card {
     background-color: var(--color-dark-purple); /* Menggunakan variabel */
-    border-radius: 8px;
-    overflow: hidden; /* Pastikan gambar tidak keluar dari sudut */
-    box-shadow: 0 4px 20px hsla(0, 0%, 0%, 0.5); /* Menggunakan hsla untuk bayangan umum */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5); /* Masih hardcode */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
+    border: 1px solid var(--color-purple-neon-border); /* Menggunakan variabel */
     display: flex;
     flex-direction: column;
+    justify-content: space-between; /* Untuk mendorong detail ke bawah */
 }
 
-.project-card:hover {
+.project-card:hover, .blog-card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 6px 25px hsla(300, 100%, 50%, 0.6); /* Menggunakan hsla dengan warna magenta */
+    box-shadow: 0 8px 25px rgba(255, 0, 255, 0.7); /* Masih hardcode */
 }
 
-.project-card img {
+.project-card img, .blog-card img {
     width: 100%;
-    height: 200px; /* Tinggi gambar yang konsisten */
+    height: 200px; /* Tinggi gambar konsisten */
     object-fit: cover; /* Pastikan gambar mengisi area tanpa terdistorsi */
-    object-position: top; /* Posisikan gambar di tengah */
-    border-bottom: 1px solid hsla(300, 100%, 50%, 0.3); /* Menggunakan hsla dengan warna magenta */
+    filter: brightness(0.8) contrast(1.1); /* Sedikit efek gelap dan kontras */
+    transition: filter 0.3s ease;
 }
 
-.project-card h3 {
+.project-card:hover img, .blog-card:hover img {
+    filter: brightness(1) contrast(1.2); /* Gambar lebih cerah saat hover */
+}
+
+.project-card-content, .blog-card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-card h3, .blog-card h3 {
     font-size: 1.5em;
-    color: var(--color-cyan-neon); /* Menggunakan variabel */
-    margin: 15px 15px 10px;
-    text-shadow: 0 0 5px hsla(188, 100%, 41%, 0.5); /* Menggunakan hsla dengan warna cyan */
+    color: var(--color-cyan-light); /* Menggunakan variabel */
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(0, 229, 255, 0.3); /* Masih hardcode */
 }
 
-.project-card p {
+.project-card p, .blog-card p {
     font-size: 0.95em;
     color: var(--color-text-blueish); /* Menggunakan variabel */
-    padding: 0 15px;
+    line-height: 1.5;
     margin-bottom: 15px;
-    flex-grow: 1; /* Agar konten deskripsi memenuhi ruang */
-    text-align: justify; /* Tambahkan ini */
+    flex-grow: 1; /* Memastikan deskripsi mengisi ruang */
 }
 
-.project-card .project-tags {
-    padding: 0 15px 15px;
+.project-tags, .blog-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: auto; /* Mendorong tag ke bawah */
+    margin-top: 10px; /* Jarak dari deskripsi */
+    margin-bottom: 15px;
 }
 
-.project-card .project-tags span {
-    background-color: hsla(188, 100%, 41%, 0.15); /* Menggunakan hsla dengan warna cyan */
-    color: var(--color-cyan-light); /* Warna teks tag */
-    font-size: 0.8em;
+.project-tags span, .blog-tags span {
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
+    color: var(--color-text-light); /* Menggunakan variabel */
     padding: 5px 10px;
-    border-radius: 4px;
-    border: 1px solid hsla(188, 100%, 41%, 0.3); /* Menggunakan hsla dengan warna cyan */
+    border-radius: 5px;
+    font-size: 0.8em;
+    border: 1px solid var(--color-magenta-dark); /* Menggunakan variabel */
 }
 
-.project-card .btn-detail {
-    margin: 0 15px 15px;
-    text-align: center;
-    width: calc(100% - 30px); /* Sesuaikan lebar tombol dengan padding */
+.project-card .btn-detail, .blog-card .btn-detail {
+    margin-top: auto; /* Dorong tombol ke bawah */
+    align-self: flex-start; /* Sejajarkan tombol ke kiri */
 }
+
 /* ===================================== */
-/* SEARCH & FILTER STYLES                */
+/* BLOG SECTION */
 /* ===================================== */
-.search-filter-container {
-    margin-bottom: 30px;
-    display: flex;
-    justify-content: center; /* Nengahin input di layar besar */
-    padding: 0 20px; /* Jaga padding di mobile */
-}
+/* (Sudah banyak style di atas yang bisa dipakai ulang) */
 
-#searchInput {
-    width: 100%;
-    max-width: 500px; /* Batasi lebar maksimalnya */
-    padding: 12px 20px;
-    border: 1px solid var(--color-cyan-neon);
-    border-radius: 25px; /* Bikin rounded */
-    background-color: var(--color-dark-purple);
-    color: var(--color-text-light);
-    font-size: 1em;
-    box-shadow: 0 0 10px rgba(0, 188, 212, 0.3);
-    transition: all 0.3s ease;
-}
-
-#searchInput::placeholder {
-    color: var(--color-text-subtle);
-    opacity: 0.8;
-}
-
-#searchInput:focus {
-    border-color: var(--color-magenta-neon);
-    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
-    outline: none;
-}
-#tagFilter {
-    width: 100%;
-    max-width: 200px; /* Batasi lebar dropdown */
-    padding: 12px 15px;
-    border: 1px solid var(--color-magenta-neon);
-    border-radius: 25px; /* Bikin rounded juga */
-    background-color: var(--color-dark-purple);
-    color: var(--color-text-light);
-    font-size: 1em;
-    appearance: none; /* Hilangkan default arrow di beberapa browser */
-    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23e0e0e0%22%20d%3D%22M287%2C197.942L150.2%2C61.141c-7.772-7.772-20.395-7.772-28.167%2C0L5.33%2C197.942c-7.772%2C7.771-7.772%2C20.394%2C0%2C28.167c7.772%2C7.772%2C20.395%2C7.772%2C28.167%2C0l116.736-116.736L258.833%2C226.109c7.772%2C7.772%2C20.395%2C7.772%2C28.167%2C0C294.772%2C218.337%2C294.772%2C205.714%2C287%2C197.942z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 1em;
-    cursor: pointer;
-    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
-    transition: all 0.3s ease;
-}
-
-#tagFilter:focus {
-    border-color: var(--color-cyan-neon);
-    box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
-    outline: none;
-}
-
-/* Penyesuaian untuk container saat ada dua elemen */
-.search-filter-container {
-    flex-direction: column; /* Ubah ke kolom di layar kecil */
-    align-items: center; /* Tengahin item */
-    gap: 15px; /* Jarak antar elemen */
-}
-
-@media (min-width: 768px) {
-    .search-filter-container {
-        flex-direction: row; /* Kembali ke baris di layar besar */
-        justify-content: center;
-        gap: 20px;
-    }
-}
 /* ===================================== */
 /* CONTACT SECTION                       */
 /* ===================================== */
-.contact-intro {
-    text-align: center;
-    font-size: 1.1em;
-    color: var(--color-text-blueish); /* Menggunakan variabel */
-    margin-bottom: 30px;
+.contact-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-.contact-form-container {
-    max-width: 600px;
-    margin: 0 auto;
-    background-color: var(--color-almost-black); /* Menggunakan variabel */
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
     padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.6); /* Masih hardcode */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); /* Masih hardcode */
     border: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
 }
 
-.contact-form-container .form-group {
-    margin-bottom: 20px;
+.contact-info h3 {
+    font-size: 1.8em;
+    color: var(--color-cyan-light); /* Menggunakan variabel */
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.5); /* Masih hardcode */
 }
 
-.contact-form-container label {
+.contact-info p {
+    color: var(--color-text-blueish); /* Menggunakan variabel */
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.contact-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-info ul li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: var(--color-text-light); /* Menggunakan variabel */
+}
+
+.contact-info ul li i {
+    color: var(--color-magenta-neon); /* Menggunakan variabel */
+    margin-right: 15px;
+    font-size: 1.3em;
+}
+
+.contact-info ul li a {
+    color: var(--color-text-light); /* Menggunakan variabel */
+    transition: color 0.3s ease;
+}
+
+.contact-info ul li a:hover {
+    color: var(--color-cyan-light); /* Menggunakan variabel */
+}
+
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); /* Masih hardcode */
+    border: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative; /* Untuk error message */
+}
+
+.form-group label {
     display: block;
     margin-bottom: 8px;
     color: var(--color-text-light); /* Menggunakan variabel */
     font-weight: bold;
 }
 
-.contact-form-container input[type="text"],
-.contact-form-container input[type="email"],
-.contact-form-container textarea {
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
     width: 100%;
     padding: 12px;
-    background-color: var(--color-dark-purple); /* Menggunakan variabel */
-    border: 1px solid var(--color-magenta-neon); /* Menggunakan variabel */
-    border-radius: 5px;
+    border: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    background-color: var(--color-deep-indigo); /* Menggunakan variabel */
     color: var(--color-text-light); /* Menggunakan variabel */
-    font-family: 'Consolas', monospace;
+    border-radius: 5px;
     font-size: 1em;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.contact-form-container input[type="text"]::placeholder,
-.contact-form-container input[type="email"]::placeholder,
-.contact-form-container textarea::placeholder {
-    color: var(--color-text-subtle); /* Menggunakan variabel */
-}
-
-.contact-form-container input[type="text"]:focus,
-.contact-form-container input[type="email"]:focus,
-.contact-form-container textarea:focus {
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
     border-color: var(--color-cyan-light); /* Menggunakan variabel */
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.5); /* Masih hardcode */
     outline: none;
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.5); /* Masih hardcode */
 }
 
-.contact-form-container textarea {
+.form-group textarea {
     resize: vertical; /* Hanya izinkan resize vertikal */
-    min-height: 120px;
 }
 
-.contact-form-container .btn-primary {
-    width: auto; /* Biarkan tombol mengambil lebar sesuai konten */
-    display: block; /* Agar tombol berada di baris baru */
-    margin: 20px auto 0; /* Tengahin tombol */
-}
-
-.error-message {
-    color: #ff4d4d; /* Merah cerah untuk error */
+.form-group .error-message {
+    color: #ff6b6b; /* Warna merah untuk error */
     font-size: 0.85em;
     margin-top: 5px;
-    display: block; /* Pastikan pesan error di baris baru */
+    display: block; /* Pastikan selalu di baris baru */
 }
 
-input.invalid, textarea.invalid {
-    border-color: #ff4d4d !important; /* Paksa border merah */
-    box-shadow: 0 0 8px rgba(255, 77, 77, 0.5) !important; /* Tambah shadow merah */
+.contact-form button.btn-primary {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
 }
 
 
@@ -795,27 +799,34 @@ input.invalid, textarea.invalid {
 /* ===================================== */
 footer {
     background-color: var(--color-almost-black); /* Menggunakan variabel */
-    color: var(--color-text-light); /* Menggunakan variabel */
-    padding: 40px 0;
+    color: var(--color-text-subtle); /* Menggunakan variabel */
+    padding: 40px 0 20px;
     text-align: center;
     border-top: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.5); /* Masih hardcode */
 }
 
 footer .footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 20px;
 }
 
+footer .footer-content p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
 footer .social-links a {
-    color: var(--color-text-light); /* Menggunakan variabel */
+    color: var(--color-text-subtle); /* Menggunakan variabel */
     margin: 0 10px;
     font-size: 1.1em;
     transition: color 0.3s ease;
 }
 
 footer .social-links a:hover {
-    color: var(--color-magenta-neon); /* Menggunakan variabel */
-    text-decoration: none;
+    color: var(--color-cyan-light); /* Menggunakan variabel */
 }
 
 footer .footer-nav ul {
@@ -824,16 +835,16 @@ footer .footer-nav ul {
     display: flex;
     justify-content: center;
     gap: 20px;
-    flex-wrap: wrap; /* Agar bisa wrap di mobile */
+    margin-top: 10px;
 }
 
 footer .footer-nav ul li a {
-    color: var(--color-text-blueish); /* Menggunakan variabel */
+    color: var(--color-text-subtle); /* Menggunakan variabel */
     font-size: 0.9em;
 }
 
 footer .footer-nav ul li a:hover {
-    color: var(--color-cyan-light); /* Menggunakan variabel */
+    color: var(--color-magenta-neon); /* Menggunakan variabel */
 }
 
 
@@ -841,43 +852,31 @@ footer .footer-nav ul li a:hover {
 /* RESPONSIVE DESIGN (Media Queries)     */
 /* ===================================== */
 
-/* Untuk layar di bawah 992px (ukuran tablet/mobile) */
+/* Untuk layar di bawah 992px (tablet dan hp) */
 @media (max-width: 992px) {
-    /* Sembunyikan sidebar di desktop, munculkan di mobile */
     .sidebar-nav {
-        transform: translateX(-100%); /* Sembunyikan sidebar */
-        box-shadow: none; /* Hapus shadow saat tersembunyi */
-        border-right: none;
+        transform: translateX(-100%); /* Sembunyikan sidebar di luar layar */
+        box-shadow: none; /* Hapus shadow saat disembunyikan */
     }
 
     .sidebar-nav.active {
         transform: translateX(0); /* Munculkan sidebar */
-        box-shadow: 2px 0 10px rgba(0,0,0,0.5); /* Munculkan shadow saat aktif */
-        border-right: 1px solid var(--color-cyan-neon); /* Munculkan border */
     }
 
-    /* main-content tidak lagi memiliki margin-left di mobile */
     #main-content {
-        margin-left: 0;
+        margin-left: 0; /* Konten utama tidak bergeser */
     }
 
-    /* Hamburger menu dan top-header-mobile muncul */
     .top-header-mobile {
-        display: flex;
+        display: flex; /* Tampilkan header mobile */
     }
 
     .hamburger-menu {
-        display: flex;
+        display: flex; /* Tampilkan hamburger menu */
     }
 
-    /* Body scroll behavior saat sidebar terbuka */
-    body.sidebar-open {
-        overflow: hidden; /* Mencegah scroll body saat sidebar terbuka */
-    }
-
-    /* Hero section untuk mobile */
     .hero .container {
-        flex-direction: column-reverse; /* Gambar di atas teks */
+        flex-direction: column; /* Ubah layout hero jadi kolom */
         text-align: center;
     }
 
@@ -885,32 +884,22 @@ footer .footer-nav ul li a:hover {
         font-size: 2.8em;
     }
 
-    .hero-content p {
-        font-size: 1em;
-    }
-
-    /* About section untuk mobile */
     .about-content {
-        flex-direction: column;
+        flex-direction: column; /* Ubah layout about jadi kolom */
+        text-align: center;
     }
 
     .about-text {
-        order: 2; /* Pindah teks ke bawah gambar */
+        max-width: 100%;
     }
 
-    .about-image {
-        order: 1; /* Pindah gambar ke atas teks */
-    }
-
-    /* Skills grid untuk mobile */
     .skills-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Sesuaikan grid skills */
     }
 
-    /* Project dan Blog grid untuk mobile */
     .project-grid, .blog-grid {
-        grid-template-columns: 1fr; /* Satu kolom */
-        max-width: 700px; /* Batasi lebar grid di tablet */
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Sesuaikan grid proyek */
+        max-width: 600px; /* Batasi lebar grid di tablet */
         margin: 0 auto; /* Tengahin grid */
     }
 }
@@ -963,28 +952,16 @@ footer .footer-nav ul li a:hover {
     }
 
     .experience-item h3 {
-        font-size: 1.6em;
+        font-size: 1.5em;
     }
 
-    /* Skills Section */
-    .skill-category h3 {
-        font-size: 1.4em;
+    /* Contact Section */
+    .contact-info, .contact-form {
+        min-width: unset; /* Hapus min-width */
+        width: 100%; /* Lebar penuh */
     }
-}
 
-/* Sidebar Overlay */
-.sidebar-overlay {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.6);
-    z-index: 900; /* Di bawah sidebar */
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-in-out;
-}
-.sidebar-open .sidebar-overlay {
-    opacity: 1;
-    pointer-events: auto;
+    .contact-content {
+        gap: 30px;
+    }
 }
