@@ -99,14 +99,14 @@ document.addEventListener('DOMContentLoaded', function() {
             detailUrl: 'project-detail-cybertron-calculator.html'
         },
         {
-            name: 'KasirKu',
+            name: 'Kasir UD. Anugrah',
             image: 'Image/Kasir.jpg',
             description: 'Sistem Point-of-Sale (POS) berbasis web yang efisien, mengoptimalkan pengelolaan transaksi dan inventori untuk UD. Anugrah, meningkatkan akurasi data dan kecepatan layanan.',
-            tags: ['PHP', 'MySQL', 'JavaScript', 'Backend', 'Fullstack', 'Database'],
+            tags: ['Python', 'MySQL', 'JavaScript', 'Backend', 'Fullstack', 'Database', 'Web'],
             detailUrl: 'project-detail-kasir-udanugrah.html'
         },
         {
-            name: 'D-Force',
+            name: 'Website Portofolio',
             image: 'Image/Website-Portofolio.jpg',
             description: 'Portofolio digital interaktif yang didesain responsif, menjadi showcase komprehensif proyek-proyek dan keahlian saya dalam pengembangan web, dari frontend hingga backend.',
             tags: ['HTML', 'CSS', 'JavaScript', 'Frontend', 'Responsive', 'Web Design'],
@@ -114,21 +114,21 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             name: 'AbsenSmart',
-            image: 'Image/mobile-absensi.jpg', // Ganti dengan nama file gambar yang relevan
+            image: 'Image/Absensi-Smart.jpg', // Ganti dengan nama file gambar yang relevan
             description: 'Aplikasi mobile absensi kampus berbasis QR Code, dirancang untuk mempermudah dan mempercepat proses kehadiran mahasiswa serta mengoptimalkan pencatatan data absensi secara real-time.',
             tags: ['React Native', 'JavaScript', 'Mobile Development', 'Frontend', 'Firebase', 'Android', 'iOS'],
             detailUrl: 'project-detail-mobile-absensi.html' // Buat file HTML detailnya nanti ya!
         },
         {
             name: 'FlowBoard',
-            image: 'Image/todo-realtime.jpg', // Ganti dengan path gambar yang sesuai
+            image: 'Image/Flowboard.jpg', // Ganti dengan path gambar yang sesuai
             description: 'Platform to-do list kolaboratif dengan sinkronisasi real-time, memungkinkan tim untuk mengelola, berbagi, dan melacak progres tugas secara efisien dari mana saja.',
             tags: ['JavaScript', 'Node.js', 'Express.js', 'Socket.IO', 'MongoDB', 'Fullstack', 'Web'],
             detailUrl: 'project-detail-todo-realtime.html'
         },
         {
             name: 'D.CodeForge',
-            image: 'Image/coding-platform.jpg', // Ganti dengan path gambar yang sesuai
+            image: 'Image/D-CodeForge.jpg', // Ganti dengan path gambar yang sesuai
             description: 'Lingkungan belajar coding interaktif berbasis web, dilengkapi editor kode langsung dan live preview, untuk memfasilitasi eksplorasi dan eksperimen bahasa pemrograman secara praktis.',
             tags: ['JavaScript', 'Frontend', 'Web Development', 'Education', 'CodeMirror'],
             detailUrl: 'project-detail-coding-platform.html'
