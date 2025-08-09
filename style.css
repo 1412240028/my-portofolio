@@ -115,7 +115,7 @@ h2 {
     font-size: 2.8em; /* Ukuran judul lebih besar */
     color: var(--color-magenta-neon); /* Menggunakan variabel */
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 10px;
     text-shadow: 0 0 10px rgba(255, 0, 255, 0.7), 0 0 20px rgba(255, 0, 255, 0.3); /* Masih hardcode */
     letter-spacing: 1px;
 }
@@ -129,16 +129,19 @@ h2 {
     position: fixed;
     top: 0;
     left: 0;
-    background-color: var(--color-almost-black); /* Menggunakan variabel */
-    color: var(--color-text-light); /* Menggunakan variabel */
+    background-color: var(--color-almost-black);
+    color: var(--color-text-light);
     padding-top: 20px;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.5); /* Masih hardcode */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     z-index: 1000;
     transition: transform 0.3s ease-in-out;
-    border-right: 1px solid var(--color-cyan-neon); /* Menggunakan variabel */
+    border-right: 1px solid var(--color-cyan-neon);
+    /* --- Tambahan untuk Scroll --- */
+    overflow-y: auto;
+    /* --- Akhir Tambahan --- */
 }
 
 .sidebar-nav .sidebar-header {
@@ -171,6 +174,12 @@ h2 {
     border-left: 3px solid transparent; /* Border kiri transparan default */
 }
 
+.logo-sidebar { 
+    width: 150px; 
+    height: auto;
+    justify-content: center; 
+}
+
 .sidebar-nav ul li a:hover {
     background-color: rgba(0, 188, 212, 0.1); /* Masih hardcode */
     color: var(--color-cyan-light); /* Menggunakan variabel */
@@ -185,6 +194,28 @@ h2 {
     text-align: center;
     color: rgba(224,224,224,0.6); /* Masih hardcode */
     border-top: 1px solid rgba(0, 188, 212, 0.2); /* Masih hardcode */
+}
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Track atau bagian kosong dari scrollbar */
+::-webkit-scrollbar-track {
+    background: var(--color-almost-black);
+    border-radius: 10px;
+}
+
+/* Thumb atau "pegangan" yang digeser */
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-cyan-neon);
+    border-radius: 10px;
+    border: 1px solid var(--color-magenta-neon);
+}
+
+/* Thumb saat di-hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-cyan-light);
+    border-color: var(--color-magenta-neon);
 }
 
 /* KONTEN UTAMA (Bergeser karena Sidebar) */
@@ -373,6 +404,7 @@ section:last-of-type::after, footer::after {
     font-size: 1.1em;
     color: var(--color-text-blueish); /* Menggunakan variabel */
     margin-bottom: 30px;
+    text-align: justify; /* Rata kiri-kanan */
 }
 
 .hero-image {
@@ -425,13 +457,17 @@ section:last-of-type::after, footer::after {
 
 .about-text p {
     margin-bottom: 15px;
-    text-align: justify; /* Sudah ditambahkan sebelumnya */
+    text-align: justify; /* Rata kiri-kanan */
 }
 
 .about-image {
     flex: 1;
     min-width: 250px;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Untuk efek shadow */
+    overflow: hidden; /* Pastikan gambar tidak keluar dari area */
 }
 
 .profile-pic {
@@ -596,11 +632,15 @@ section:last-of-type::after, footer::after {
 }
 
 .project-detail-page .project-media img {
-    max-width: 80%;
+    max-width: auto; /* Atur lebar gambar sesuai konten */
     height: auto;
     display: block;
     margin: 0 auto;
-    /* Tambahan styling lain jika diperlukan untuk spesifik halaman ini */
+    border-radius: 8px; /* Opsi: Kasih sedikit lengkungan di sudut gambar biar makin cakep */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Opsi: Kasih bayangan tipis */
+    width: fit-content;
+    filter: brightness(0.9) contrast(1.1); /* Sedikit efek gelap dan kontras */
+    transition: filter 0.3s ease;
 }
 
 .blog-media img {
@@ -616,6 +656,11 @@ section:last-of-type::after, footer::after {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
+    max-width: 1200px; /* Lebar maksimal grid */
+    margin: 0 auto; /* Tengahin grid */
+    padding: 0 20px; /* Tambahkan padding untuk grid */
+    justify-items: center; /* Untuk memastikan item grid rata tengah */
+    align-items: stretch; /* Pastikan semua item grid memiliki tinggi yang sama */
 }
 
 .project-card, .blog-card {
@@ -629,6 +674,13 @@ section:last-of-type::after, footer::after {
     flex-direction: column;
     text-align: justify;
     justify-content: space-between; /* Untuk mendorong detail ke bawah */
+    width: 100%; /* Pastikan lebar penuh */
+    max-width: 500px; /* Lebar maksimal card */
+    margin: 0 auto; /* Tengahkan card */
+    position: relative; /* Untuk efek hover */
+    color: var(--color-text-light); /* Menggunakan variabel */
+    padding: 0; /* Hapus padding default */
+    box-sizing: border-box;
 }
 
 .project-card:hover, .blog-card:hover {
@@ -647,6 +699,9 @@ section:last-of-type::after, footer::after {
 
 .project-card:hover img, .blog-card:hover img {
     filter: brightness(1) contrast(1.2); /* Gambar lebih cerah saat hover */
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); /* Masih hardcode */
+    transform: scale(1.05); /* Sedikit efek zoom saat hover */
+    transition: transform 0.3s ease, filter 0.3s ease; /* Tambahkan transisi untuk efek zoom */
 }
 
 .project-card-content, .blog-card-content {
@@ -654,6 +709,10 @@ section:last-of-type::after, footer::after {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
+    justify-content: space-between; /* Untuk mendorong detail ke bawah */
+    background-color: var(--color-dark-purple); /* Menggunakan variabel */
+    border-radius: 0 0 10px 10px; /* Hapus border radius di atas */
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1); /* Masih hardcode */
 }
 
 .project-card h3, .blog-card h3 {
@@ -662,7 +721,7 @@ section:last-of-type::after, footer::after {
     margin-top: 10px;
     margin-bottom: 15px;
     text-shadow: 0 0 5px rgba(0, 229, 255, 0.3); /* Masih hardcode */
-    text-align: justify;
+    text-align: center;
 }
 
 .project-card p, .blog-card p {
@@ -670,7 +729,9 @@ section:last-of-type::after, footer::after {
     color: var(--color-text-blueish); /* Menggunakan variabel */
     line-height: 1.5;
     margin-bottom: 20px;
-    flex-grow: 1; /* Memastikan deskripsi mengisi ruang */
+    margin-left: 20px;
+    margin-right: 20px;
+    flex-grow: 1;    
     text-align: justify;
 }
 
@@ -678,8 +739,8 @@ section:last-of-type::after, footer::after {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 10px; /* Jarak dari deskripsi */
-    margin-bottom: 15px;
+    justify-content: center;
+    margin-bottom: 15px; /* Tambahkan margin bawah untuk jarak */
 }
 
 .project-tags span, .blog-tags span {
@@ -693,7 +754,8 @@ section:last-of-type::after, footer::after {
 
 .project-card .btn-detail, .blog-card .btn-detail {
     margin-top: auto; /* Dorong tombol ke bawah */
-    align-self: flex-start; /* Sejajarkan tombol ke kiri */
+    margin-bottom: 10px; /* Dorong tombol ke bawah */
+    align-self: center; /* Sejajarkan tombol ke kiri */
 }
 
 /* ===================================== */

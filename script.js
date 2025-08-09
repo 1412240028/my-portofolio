@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const handleResize = () => {
         const windowWidth = window.innerWidth;
         if (windowWidth > 992) {
+            // Untuk layar desktop
             if (sidebarNav.classList.contains('active') || !mainContent.style.marginLeft) {
                 sidebarNav.classList.remove('active');
                 document.body.classList.remove('sidebar-open');
@@ -64,6 +65,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         } else {
+            // Untuk layar mobile
             if (!sidebarNav.classList.contains('active')) {
                 mainContent.style.marginLeft = '0';
             }
@@ -93,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const myProjects = [
         {
             name: 'SynthCalc',
-            image: 'Image/Calculator.jpg', 
+            image: 'Image/Calculator.jpg',
             description: 'Kalkulator digital dengan UI terinspirasi Cybertron, menampilkan presisi kalkulasi dan desain antarmuka futuristik yang imersif.',
             tags: ['HTML', 'CSS', 'JavaScript', 'Frontend', 'Web'],
             detailUrl: 'project-detail-cybertron-calculator.html'
@@ -113,11 +115,11 @@ document.addEventListener('DOMContentLoaded', function() {
             detailUrl: 'project-detail-portofolio.html'
         },
         {
-            name: 'AbsenSmart',
-            image: 'Image/Absensi-Smart.jpg', // Ganti dengan nama file gambar yang relevan
-            description: 'Aplikasi mobile absensi kampus berbasis QR Code, dirancang untuk mempermudah dan mempercepat proses kehadiran mahasiswa serta mengoptimalkan pencatatan data absensi secara real-time.',
-            tags: ['React Native', 'JavaScript', 'Mobile Development', 'Frontend', 'Firebase', 'Android', 'iOS'],
-            detailUrl: 'project-detail-mobile-absensi.html' // Buat file HTML detailnya nanti ya!
+            name: 'AI Study Corner',
+            image: 'Image/AI-Study-Corner.png', // Ganti dengan nama file gambar yang relevan
+            description: 'AI Study Corner adalah platform interaktif yang dirancang untuk berbagi pengetahuan dan pengalaman tentang Kecerdasan Buatan. Pengguna dapat mengakses berbagai sumber daya, berpartisipasi dalam diskusi, dan berkolaborasi dalam proyek terkait AI.',
+            tags: ['HTML', 'CSS', 'JavaScript', 'Web Development', 'AI', 'Edukasi'],
+            detailUrl: 'project-detail-ai-study-corner.html'
         },
         {
             name: 'FlowBoard',
@@ -196,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const filteredProjects = myProjects.filter(project => {
             const matchesSearch = project.name.toLowerCase().includes(searchTerm) ||
-                                  project.description.toLowerCase().includes(searchTerm);
+                project.description.toLowerCase().includes(searchTerm);
             const matchesTag = selectedTag === 'all' || project.tags.includes(selectedTag);
             return matchesSearch && matchesTag;
         });
@@ -384,5 +386,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 toggleSidebar(); // Tutup sidebar saat overlay diklik
             }
         });
+    }
+
+    // --- Menambahkan fungsionalitas scroll pada sidebar ---
+    const sidebarContent = document.querySelector('.sidebar-nav .nav-list-container'); // Pastikan ini elemen yang benar
+    if (sidebarContent) {
+        sidebarContent.style.overflowY = 'auto';
     }
 });
